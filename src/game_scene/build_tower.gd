@@ -91,6 +91,10 @@ func cancel():
 
 
 static func enough_resources_for_tower_only_gold_and_tomes(tower_id: int, player: Player) -> bool:
+#	Run mode: building from the stash is free.
+	if RunState.active:
+		return true
+
 	var enough_gold: bool = player.enough_gold_for_tower(tower_id)
 	var enough_tomes: bool = player.enough_tomes_for_tower(tower_id)
 	var enough_resources: bool = enough_gold && enough_tomes
@@ -106,6 +110,9 @@ static func enough_resources_for_tower_only_gold_and_tomes(tower_id: int, player
 # because end result will still be under food cap.
 static func enough_resources_for_tower(tower_id: int, player: Player, preceding_tower_id: int = -1) -> bool:
 	var enough_gold: bool = player.enough_gold_for_tower(tower_id)
+#	Run mode: building is free, an upgrade costs the price difference.
+	if RunState.active:
+		enough_gold = preceding_tower_id == -1 || TowerProperties.get_cost(tower_id) - TowerProperties.get_cost(preceding_tower_id) <= player.get_gold()
 	var enough_tomes: bool = player.enough_tomes_for_tower(tower_id)
 	var enough_food: bool = player.enough_food_for_tower(tower_id, preceding_tower_id)
 	var enough_resources: bool = enough_gold && enough_tomes && enough_food

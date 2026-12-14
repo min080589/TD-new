@@ -43,8 +43,13 @@ static func execute(action: Dictionary, player: Player, build_space: BuildSpace)
 		item.fly_to_stash(0.0)
 
 	var tower_id: int = tower.get_id()
-	var sell_price: int = TowerProperties.get_sell_price(tower_id)
-	player.give_gold(sell_price, tower, true, true)
+#	Run mode: towers were free, so selling returns the tower to the stash.
+	if RunState.active:
+		var returned: Array[int] = [tower_id]
+		player.get_tower_stash().add_towers(returned)
+	else:
+		var sell_price: int = TowerProperties.get_sell_price(tower_id)
+		player.give_gold(sell_price, tower, true, true)
 	player.remove_food_for_tower(tower_id)
 
 	build_space.set_occupied_by_tower(tower, false)

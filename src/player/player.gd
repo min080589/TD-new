@@ -528,6 +528,10 @@ func spend_tomes(amount: int):
 
 
 func enough_tomes_for_tower(tower_id: int) -> bool:
+#	Tomes are not used in run mode.
+	if RunState.active:
+		return true
+
 	var tome_cost: int = TowerProperties.get_tome_cost(tower_id)
 	var enough_tomes: bool = tome_cost <= _tomes
 
@@ -535,6 +539,10 @@ func enough_tomes_for_tower(tower_id: int) -> bool:
 
 
 func enough_food_for_tower(tower_id: int, preceding_tower_id: int = -1) -> bool:
+#	Run mode: no tower count limit in a battle.
+	if RunState.active:
+		return true
+
 	var preceding_food_cost: int
 	if preceding_tower_id != -1:
 		preceding_food_cost = TowerProperties.get_food_cost(preceding_tower_id)

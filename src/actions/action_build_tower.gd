@@ -22,11 +22,13 @@ static func execute(action: Dictionary, player: Player, build_space: BuildSpace)
 
 	player.add_food_for_tower(tower_id)
 	
-	var build_cost: float = TowerProperties.get_cost(tower_id)
-	player.spend_gold(build_cost)
-	
-	var tomes_cost: int = TowerProperties.get_tome_cost(tower_id)
-	player.spend_tomes(tomes_cost)
+#	Run mode: building from the stash is free.
+	if !RunState.active:
+		var build_cost: float = TowerProperties.get_cost(tower_id)
+		player.spend_gold(build_cost)
+		
+		var tomes_cost: int = TowerProperties.get_tome_cost(tower_id)
+		player.spend_tomes(tomes_cost)
 
 	player.disable_rolling()
 

@@ -65,6 +65,9 @@ var guard: Array = []
 var jar: Array = []
 var lair: Dictionary = {}
 var removed_families: Array = []
+# "Cấp hệ": raises both hero elements (tower upgrade requirements) and draft rarity.
+var rate_level: int = 0
+const RATE_MAX: int = 15
 var waves_cleared: int = 0
 var result: String = ""
 
@@ -83,6 +86,7 @@ func start_run(hero_index: int, seed_value: int):
 	active = true
 	hp = MAX_HP
 	gold = 50
+	rate_level = 0
 	hero = HEROES[hero_index]
 	rng.seed = seed_value
 	map = generate_map(rng)
@@ -377,11 +381,22 @@ func tower_allowed(tower_id: int) -> bool:
 
 
 # 3-choose-1 draft: distinct families from the hero pool, rarer towers more likely on later rows.
+func get_rate_cost() -> int:
+	return 60 + 40 * rate_level
+
+
+# Applies rate_level to both hero elements of the player.
+func apply_rate_level(player: Player):
+	for element in hero.elements:
+		player._element_level_map[element] = rate_level
+	player.element_level_changed.emit()
+
+
 func draft(count: int) -> Array[int]:
-	var row: int = maxi(0, current_row)
+	var lv: int = rate_level
 	var rarity_weight: Dictionary = {
-		Rarity.enm.COMMON: 1.0, Rarity.enm.UNCOMMON: 0.5 + 0.15 * row,
-		Rarity.enm.RARE: 0.1 + 0.12 * row, Rarity.enm.UNIQUE: 0.04 * row,
+		Rarity.enm.COMMON: 1.0, Rarity.enm.UNCOMMON: 0.4 + 0.12 * lv,
+		Rarity.enm.RARE: 0.05 + 0.08 * lv, Rarity.enm.UNIQUE: maxf(0.0, 0.03 * (lv - 3)),
 	}
 	var pool: Array = get_pool_tier1()
 	var out: Array[int] = []

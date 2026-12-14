@@ -20,14 +20,19 @@ func _init(game_scene: Node):
 
 
 func _ready():
+	add_child(RunDock.new(_game_scene))
 	_status = Label.new()
-	_status.position = Vector2(560, 6)
+	_status.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_status.offset_top = 66
+	_status.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status.add_theme_font_size_override("font_size", 20)
 	_status.add_theme_color_override("font_outline_color", Color.BLACK)
 	_status.add_theme_constant_override("outline_size", 6)
 	add_child(_status)
 
 	_panel = PanelContainer.new()
+	_panel.theme = load("res://resources/theme/wc3_theme.tres")
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_panel.custom_minimum_size = Vector2(620, 0)
 	_panel.hide()
@@ -49,6 +54,8 @@ func _ready():
 	team.game_lose.connect(_on_battle_end.bind(false))
 
 
+# The dock replaces these classic HUD parts in a run.
+const _HIDDEN_HUD: Array = ["ElementsMenuButton", "TowerStashButton", "ItemStashButton", "ElementsMenu", "ItemStashMenu", "TowerStashMenu", "TomesStatus", "FoodStatus"]
 var _smoke_t: float = 0.0
 func _process(delta: float):
 	if RunState.smoke:
@@ -57,6 +64,10 @@ func _process(delta: float):
 			_smoke_t = 0.0
 			var p: Player = PlayerManager.get_local_player()
 			print("[smoke] tick lives=%s level=%s builder=%s stash=%s panel=%s" % [p.get_team().get_lives_string(), p.get_team().get_level(), p.get_builder() != null, p.get_tower_stash().get_towers().size() if p.get_tower_stash().has_method("get_towers") else "?", _panel.visible])
+	for n in _HIDDEN_HUD:
+		var c: Node = _game_scene._hud.find_child(n, true, false)
+		if c != null && c.visible:
+			c.hide()
 	var node: Dictionary = RunState.get_current_node()
 	var traits: Array = RunState.get_battle_specials().map(func(s): return RunState.TRAIT_NAMES.get(s, "?"))
 	_status.text = "%s · HP run %d/%d · Quái: %s" % [RunState.NODE_NAMES[node.type], RunState.hp, RunState.MAX_HP, ", ".join(traits) if !traits.is_empty() else "thường"]
@@ -66,14 +77,11 @@ func _process(delta: float):
 func on_battle_start():
 	var player: Player = PlayerManager.get_local_player()
 	var guard_ids: Array[int] = []
-	var refund: int = 0
 	for entry in RunState.guard:
 		guard_ids.append(entry.tower_id)
-		refund += TowerProperties.get_cost(entry.tower_id)
 	if !guard_ids.is_empty():
 		player.get_tower_stash().add_towers(guard_ids)
-#		Guard towers are free to place.
-		player.add_gold(refund)
+	RunState.apply_rate_level(player)
 	_on_draft_requested()
 
 
@@ -100,7 +108,10 @@ func _show_draft():
 		b.custom_minimum_size = Vector2(190, 90)
 		b.icon = TowerProperties.get_icon(id)
 		b.expand_icon = false
-		b.text = "%s\n%s · %dg" % [TowerProperties.get_display_name(id), Rarity.convert_to_string(TowerProperties.get_rarity(id)), TowerProperties.get_cost(id)]
+		b.custom_minimum_size = Vector2(240, 110)
+		var rarity: Rarity.enm = TowerProperties.get_rarity(id)
+		b.add_theme_color_override("font_color", Rarity.get_color(rarity))
+		b.text = "%s\n%s · %s" % [TowerProperties.get_display_name(id), Rarity.convert_to_string(rarity), Element.convert_to_string(TowerProperties.get_element(id))]
 		b.pressed.connect(_on_draft_picked.bind(id))
 		row.add_child(b)
 	_panel.show()
