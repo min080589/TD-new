@@ -2872,7 +2872,7 @@ Note that crit chance, crit damage and multicrit can also be considered multipli
 - 敌方护甲减伤值
 
 注：暴击几率、暴击伤害与多重暴击属性也与其他类别形成乘算关系。",""
-"AT2N","Welcome","欢迎进入YOUTD",""
+"AT2N","Welcome to TD-new","欢迎进入TD-new",""
 "T375","Controls","基础操作",""
 "RCI6","Protect the portal","保护传送门",""
 "KYOA","Income","收益系统",""
@@ -2891,7 +2891,7 @@ See the [color=GOLD]Chat Commands[/color] tab for a list of available chat comma
 ---
 由于大量使用机翻，可能出现对同一描述有上下文不一致的情况，欢迎捉虫。
 
-感谢WC3上YOUTD地图的全体译者。",""
+感谢the classic map上YOUTD地图的全体译者。",""
 "IVZ3","[color=GOLD]Left Click[/color]
 Left click on a unit to select it.
 Left click on a tower ability to cast it.
@@ -3008,7 +3008,7 @@ The amount of upkeep and interest gained will be displayed on the left side of t
 It's a good idea to focus on 2-3 elements.","特定元素可能对某类敌方单位存在克制或劣势。建议选择[color=GOLD]多样化的元素组合[/color]，以确保您的防御塔能应对所有类型的敌人。
 
 专注培养2-3种元素是较为明智的策略。",""
-"76JP","YouTD can be played in three game modes:
+"76JP","TD-new can be played in three game modes:
  
 [color=GOLD]Build Mode[/color]. Build towers and upgrade them. This mode is most similar to other Tower Defense games. It's recommended to play this mode only to learn the game because random modes are more fun.
  
@@ -3382,7 +3382,7 @@ Once you got enough items, a recipe button will become available. Click on the r
 "4L37","Attack Types","攻击类型","Tipi di attacco"
 "40N7","Killing Blows","击杀判定","Colpi Mortali"
 "8ETV","Buff groups","增益组","Gruppi di potenziamento"
-"TDO8","Towers in YouTD have some uncommon stats. Their mechanics will be explained here:
+"TDO8","Towers in TD-new have some uncommon stats. Their mechanics will be explained here:
  
 [color=GOLD]Buff duration:[/color] Modifies the duration of buffs cast by this tower. For example, if a tower has 200% buff duration and uses an ability which buffs another tower for 6 seconds, the buff will last 12 sec.
  
@@ -3406,7 +3406,7 @@ Once you got enough items, a recipe button will become available. Click on the r
 
 [color=GOLD]物品品质率：[/color]被此防御塔击杀的敌人掉落更高稀有度装备的几率会相应调整。
 
-[color=GOLD]赏金获取率：[/color]调整此防御塔击杀敌人时获得的赏金数额。","Le torri in YouTD hanno alcune statistiche non comuni. Le loro meccaniche saranno qui di seguito spiegate:
+[color=GOLD]赏金获取率：[/color]调整此防御塔击杀敌人时获得的赏金数额。","Le torri in TD-new hanno alcune statistiche non comuni. Le loro meccaniche saranno qui di seguito spiegate:
  
 [color=GOLD]Durata del potenziamenti:[/color] Modifica la durata dei potenziamenti lanciati da questa torre. Ad esempio, se una torre ha una durata del potenziamento del 200% e usa un'abilità che potenzia un'altra torre per 6 secondi, il potenziamento durerà 12 secondi.
  
@@ -3588,14 +3588,14 @@ Di conseguenza, la torre di Potenziamento lancerà i suoi benefici solo solo sul
 "8CCS","Challenge wave","试炼波次","Ondata della Sfida"
 "FITA","Upgrading towers","升阶防御塔","Miglioramento delle torri"
 "CAIK","Transforming towers","转换防御塔","Trasformazione delle torri"
-"294U","Welcome to [color=GOLD]YouTD2[/color]! This is the tutorial window. It will sometimes popup to teach you about the game.
+"294U","Welcome to [color=GOLD]TD-new[/color]! This is the tutorial window. It will sometimes popup to teach you about the game.
  
 You can always reread the tutorials in the [color=GOLD]Help[/color] menu. You can open the [color=GOLD]Help[/color] menu by pausing the game with the [color=GOLD]Escape[/color] button.","欢迎来到[color=GOLD]YOUTD2[/color]！这是教程窗口。它将适时弹出以指导您了解游戏玩法。
 
-您可随时通过[color=GOLD]帮助[/color]菜单重新查阅教程。按[color=GOLD]ESC键[/color]暂停游戏即可开启[color=GOLD]帮助[/color]菜单。","Benvenuto in [color=GOLD]YouTD2[/color]! Questa è la finestra del tutorial. A volte apparirà per spiegarti come funziona il gioco.
+您可随时通过[color=GOLD]帮助[/color]菜单重新查阅教程。按[color=GOLD]ESC键[/color]暂停游戏即可开启[color=GOLD]帮助[/color]菜单。","Benvenuto in [color=GOLD]TD-new[/color]! Questa è la finestra del tutorial. A volte apparirà per spiegarti come funziona il gioco.
  
 Puoi rileggere i tutorial in qualsiasi momento nel menu [color=GOLD]Aiuto[/color]. Puoi aprire il menu [color=GOLD]Aiuto[/color] mettendo in pausa il gioco con il tasto [color=GOLD]Esc[/color]."
-"FIJK","Welcome to YouTD2! This is the tutorial window.
+"FIJK","Welcome to TD-new! This is the tutorial window.
  
 You have selected [color=GOLD]Build[/color] mode which doesn't have a dedicated tutorial. Restart the game and select [color=GOLD]Random[/color] mode to do the tutorial.","欢迎来到YOUTD2！这是教程窗口。
 
@@ -15039,7 +15039,6 @@ Creeps on this tower.","影响对此防御塔施加的减益状态的持续时�
 "ENCYCLOPEDIA_TAB_ITEMS","Items","装备","Oggetti"
 "ENCYCLOPEDIA_BUTTON","Encyclopedia","百科全书 ","Enciclopedia"
 "PLUS_MODE","+++ Mode","+++模式","Modalità +++"
-"PLUS_MODE_TOOLTIP","'+++ Mode unlocks new features which were not available
-in original YouTD. Currently includes new Wisdom Upgrades.","+++ 模式解锁了原版 YouTD 中未提供的新功能。
+"PLUS_MODE_TOOLTIP","'+++ Mode unlocks new features that are new in this game. Currently includes new Wisdom Upgrades.","+++ 模式解锁了原版 TD-new 中未提供的新功能。
 目前包含新的智慧升级。","La Modalità +++ sblocca nuove funzionalità non disponibili 
-originariamente in YouTD. Attualmente include nuovi aggiornamenti Saggezza"
+originariamente in TD-new. Attualmente include nuovi aggiornamenti Saggezza"

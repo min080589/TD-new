@@ -60,7 +60,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var map: Array = []
 var current_row: int = -1
 var current_index: int = -1
-# guard entries: {tower_id, marks: Array[Dictionary{special, half}], hunt: int (-1 none)}
+# guard entries: {tower_id, level, marks: Array[Dictionary{special, half}], hunt: int (-1 none)}
 var guard: Array = []
 var jar: Array = []
 var lair: Dictionary = {}
@@ -259,6 +259,7 @@ func on_tower_built(tower: Tower):
 			_guard_placed[i] = true
 			_uid_to_guard[tower.get_uid()] = i
 			apply_marks(tower, guard[i].marks)
+			tower.set_level(guard[i].get("level", 0))
 			return
 
 
@@ -284,13 +285,17 @@ func guard_index_for_uid(uid: int) -> int:
 
 
 # Keeps a tower in the Guard. Returns its guard index.
-func keep_tower(tower_id: int, from_guard_index: int) -> int:
+func keep_tower(tower_id: int, from_guard_index: int, replace_index: int = -1, level: int = 0) -> int:
 	if from_guard_index != -1:
 		guard[from_guard_index].tower_id = tower_id
+		guard[from_guard_index].level = level
 		return from_guard_index
-	var entry: Dictionary = {tower_id = tower_id, marks = [], hunt = -1}
+	var entry: Dictionary = {tower_id = tower_id, level = level, marks = [], hunt = -1}
 	if guard.size() >= GUARD_SLOTS:
-		guard.pop_front()
+		if replace_index < 0 || replace_index >= guard.size():
+			return -1
+		guard[replace_index] = entry
+		return replace_index
 	guard.append(entry)
 	return guard.size() - 1
 

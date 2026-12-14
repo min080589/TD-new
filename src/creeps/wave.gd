@@ -207,6 +207,8 @@ func get_creep_sizes() -> Array[CreepSize.enm]:
 
 
 func get_base_hp() -> float:
+	if RunState.smoke:
+		return 1.0
 	if Config.override_creep_health() != 0:
 		var override_creep_health: float = Config.override_creep_health()
 

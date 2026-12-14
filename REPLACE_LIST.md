@@ -7,7 +7,7 @@ Assets đã commit vào git để test chung. **Chỉ dùng phi thương mại**
 Thay bằng art/âm thanh của mình **giữ nguyên đường dẫn + tên file** thì code không phải sửa. Thay xong thì xoá `assets/CREDITS.md` + `assets/LICENSE.md` (phần assets).
 | Thư mục | Nội dung | |
 |---|---|---|
-| `assets/misc/icob_ultra_wide.png` | Ảnh nền + logo title screen (đang ghi chữ cũ) | ⬜ ưu tiên |
+| `assets/misc/icob_ultra_wide.png` | Ảnh nền title screen | ✅ ảnh mới (AI gen) |
 | `assets/towers/`, `assets/icons/` | Sprite + icon tháp | ⬜ |
 | `assets/creeps/` | Sprite quái (theo hướng N/NE/E...) | ⬜ |
 | `assets/effects/`, `assets/hud/`, `assets/misc/` | Hiệu ứng, khung UI, con trỏ | ⬜ |
@@ -44,8 +44,8 @@ Thay bằng art/âm thanh của mình **giữ nguyên đường dẫn + tên fil
 | Mục | Ở đâu | |
 |---|---|---|
 | Dấu chỉ là cộng chỉ số, chưa có hiệu ứng riêng (vệt cháy, nổ trễ...) | `src/roguelite/run_state.gd` `get_mark_mods` | ⬜ |
-| Cận Vệ chỉ giữ id tháp + Dấu, chưa giữ cấp/item | `run_state.gd` `keep_tower` | ⬜ |
-| Cận Vệ đầy thì tháp cũ nhất bị thay (chưa cho chọn) | `keep_tower` | ⬜ |
+| Cận Vệ giữ cấp tháp (chưa giữ item) | `run_state.gd` `keep_tower` | ✅ cấp · ⬜ item |
+| Cận Vệ đầy: người chơi chọn tháp bị thay | `run_battle_ui.gd` | ✅ |
 | Chiêu chủ động của tướng | – | ⬜ |
 | Tiến trình giữa các run, lưu run dở | – | ⬜ |
 | Text roguelite viết cứng tiếng Việt, chưa đưa vào `texts.csv` | `src/roguelite/*.gd` | ⬜ |

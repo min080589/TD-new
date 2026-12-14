@@ -59,9 +59,11 @@ func _initialize():
 		fams[tp.get_family(id)] = true
 	_check("draft gives 3 distinct families", d.size() == 3 && fams.size() == 3)
 
-	for i in 5:
+	for i in 3:
 		rs.keep_tower(d[0], -1)
 	_check("guard capped at slots", rs.guard.size() == rs.GUARD_SLOTS)
+	rs.keep_tower(d[1], -1, 1)
+	_check("guard replacement is explicit", rs.guard[1].tower_id == d[1] && rs.guard[0].tower_id == d[0])
 	var entry: Dictionary = rs.guard[0]
 	for s in [rs.SPEED, rs.ARMORED, rs.REGEN]:
 		rs.add_mark(entry, s, false)
@@ -73,6 +75,12 @@ func _initialize():
 			if rs.get_mark_mods(s, k, 10).size() != 2:
 				kinds_ok = false
 	_check("every trait has a mark variant for each tower kind", kinds_ok)
+	var splash_id := -1
+	var aura_id := -1
+	for id in tp.get_tower_id_list():
+		if !tp.get_splash_attack(id).is_empty(): splash_id = id
+		if !tp.get_attack_enabled(id): aura_id = id
+	_check("tower kinds classify splash and aura", splash_id != -1 && aura_id != -1 && rs.get_tower_kind(splash_id) == rs.TowerKind.SPLASH && rs.get_tower_kind(aura_id) == rs.TowerKind.AURA)
 
 	rs.hp = 3
 	rs.record_leak([rs.SPEED] as Array[int], false)

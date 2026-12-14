@@ -39,9 +39,20 @@ func _smoke_step():
 	if available.is_empty():
 		get_tree().quit()
 		return
-	_on_node_pressed(available[0])
+	var chosen: int = available[0]
+	for candidate in available:
+		if RunState.map[RunState.current_row + 1][candidate].type == RunState.NodeType.SHOP || RunState.map[RunState.current_row + 1][candidate].type == RunState.NodeType.REST:
+			chosen = candidate
+			break
+	_on_node_pressed(chosen)
 	var node: Dictionary = RunState.get_current_node()
 	if node.type == RunState.NodeType.SHOP || node.type == RunState.NodeType.REST:
+#		Press the first option of the shop/rest panel, then go back to the map.
+		for c in _root.get_children():
+			if c is Button && !c.is_queued_for_deletion():
+				print("[smoke] %s: %s" % [RunState.NODE_NAMES[node.type], c.text])
+				c.pressed.emit()
+				break
 		_refresh()
 		_smoke_step.call_deferred()
 

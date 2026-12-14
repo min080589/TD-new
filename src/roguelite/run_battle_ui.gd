@@ -10,6 +10,7 @@ var _box: VBoxContainer
 var _draft_queue: int = 0
 var _kept_uid: int = -1
 var _kept_guard_index: int = -1
+var _pending_keep: Dictionary = {}
 var _battle_over: bool = false
 
 
@@ -141,6 +142,8 @@ func _on_battle_end(won: bool):
 	if RunState.smoke:
 		Engine.time_scale = 1.0
 		if RunState.result != "":
+			if RunState.result == "win":
+				print("[smoke] BOSS BEATEN")
 			get_tree().quit()
 		else:
 			_smoke_press.call_deferred()
@@ -161,11 +164,22 @@ func _show_keep():
 	_add_button("Không giữ tháp nào", _on_keep.bind(-1, -1, -1))
 
 
-func _on_keep(uid: int, tower_id: int, guard_i: int):
+func _on_keep(uid: int, tower_id: int, guard_i: int, replace_i: int = -1):
 	_kept_uid = uid
 	_kept_guard_index = -1
 	if uid != -1:
-		_kept_guard_index = RunState.keep_tower(tower_id, guard_i)
+		if guard_i == -1 && RunState.guard.size() >= RunState.GUARD_SLOTS && replace_i == -1:
+			_pending_keep = {uid = uid, tower_id = tower_id}
+			_clear()
+			_add_title("Chá»n thÃ¡p Guard Ä‘á»ƒ thay")
+			for i in RunState.guard.size():
+				_add_button("Thay: %s" % TowerProperties.get_display_name(RunState.guard[i].tower_id), _on_keep.bind(uid, tower_id, -1, i))
+			_add_button("Huá»·", _show_keep)
+			_panel.show()
+			return
+		var kept = get_tree().get_nodes_in_group("towers").filter(func(t): return t is Tower && t.get_uid() == uid)
+		var level: int = kept[0].get_level() if !kept.is_empty() else 0
+		_kept_guard_index = RunState.keep_tower(tower_id, guard_i, replace_i, level)
 	_show_marks(RunState.get_pending_marks())
 
 
