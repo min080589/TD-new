@@ -2,9 +2,9 @@
 
 Trạng thái: ✅ đã làm · ⬜ chưa làm. Script đổi tên: `tools/rename_content.py` (chạy lại được, cùng seed → cùng tên).
 
-## 1. Assets (KHÔNG có trong git – chỉ nằm máy local)
-Toàn bộ file nhị phân trong `assets/` bị `.gitignore` (png, mp3, wav, ogg, otf, ttf...). Chỉ file `.import` được commit.
-Thay bằng art/âm thanh của mình **giữ nguyên đường dẫn + tên file** thì code không phải sửa.
+## 1. Assets (đang dùng tạm assets gốc, CC BY-NC – ghi công ở `assets/CREDITS.md`)
+Assets đã commit vào git để test chung. **Chỉ dùng phi thương mại** cho tới khi thay hết.
+Thay bằng art/âm thanh của mình **giữ nguyên đường dẫn + tên file** thì code không phải sửa. Thay xong thì xoá `assets/CREDITS.md` + `assets/LICENSE.md` (phần assets).
 | Thư mục | Nội dung | |
 |---|---|---|
 | `assets/misc/icob_ultra_wide.png` | Ảnh nền + logo title screen (đang ghi chữ cũ) | ⬜ ưu tiên |
@@ -12,7 +12,7 @@ Thay bằng art/âm thanh của mình **giữ nguyên đường dẫn + tên fil
 | `assets/creeps/` | Sprite quái (theo hướng N/NE/E...) | ⬜ |
 | `assets/effects/`, `assets/hud/`, `assets/misc/` | Hiệu ứng, khung UI, con trỏ | ⬜ |
 | `assets/sfx/` | Âm thanh | ⬜ |
-| `assets/fonts/` | Friz Quadrata (font thương mại) + Noto Sans SC – thay font, sửa `src/singletons/settings.gd` (dòng ~139–141) | ⬜ |
+| `assets/fonts/` | Font thương mại cũ đã bỏ → Alegreya (OFL) + Noto Sans SC (OFL, chữ Trung) | ✅ |
 | `assets/tutorial_pictures/` | Ảnh hướng dẫn | ⬜ |
 | `resources/icons/**.tres` | Atlas icon trỏ vào ảnh trong assets | ⬜ kiểm tra |
 
@@ -40,12 +40,22 @@ Thay bằng art/âm thanh của mình **giữ nguyên đường dẫn + tên fil
 | Chỉ số tháp/item (giữ nguyên bản gốc) | CSV + `get_tier_stats()` trong behavior | ⬜ cân bằng lại khi làm roguelite |
 | Thuật toán roll "chép đúng bản gốc" | `src/singletons/tower_distribution.gd` | ⬜ viết lại cho roguelite |
 
-## 4. Multiplayer (tạm tắt)
+## 4. Roguelite (đã có MVP)
+| Mục | Ở đâu | |
+|---|---|---|
+| Dấu chỉ là cộng chỉ số, chưa có hiệu ứng riêng (vệt cháy, nổ trễ...) | `src/roguelite/run_state.gd` `get_mark_mods` | ⬜ |
+| Cận Vệ chỉ giữ id tháp + Dấu, chưa giữ cấp/item | `run_state.gd` `keep_tower` | ⬜ |
+| Cận Vệ đầy thì tháp cũ nhất bị thay (chưa cho chọn) | `keep_tower` | ⬜ |
+| Chiêu chủ động của tướng | – | ⬜ |
+| Tiến trình giữa các run, lưu run dở | – | ⬜ |
+| Text roguelite viết cứng tiếng Việt, chưa đưa vào `texts.csv` | `src/roguelite/*.gd` | ⬜ |
+
+## 5. Multiplayer (tạm tắt)
 | Mục | | |
 |---|---|---|
 | Nút Multiplayer ở title | `src/ui/title_screen/title_screen.tscn` (`visible = false`) | ✅ ẩn |
 | Online/LAN menu, Nakama, WebRTC | `src/ui/title_screen/online`, `lan_match`, `addons/com.heroiclabs.nakama`, `addons/nakama-webrtc`, `webrtc/`, autoload trong `project.godot` | ⬜ xoá hẳn khi chắc chắn không cần |
 | Lockstep host/client | `src/game_scene/game_host.gd`, `game_client.gd` | giữ (game đơn vẫn chạy qua đây) |
 
-## 5. Giấy phép
+## 6. Giấy phép
 - `THIRD_PARTY_LICENSES.txt`: giấy phép MIT của code gốc – **bắt buộc giữ**, kèm cạnh file .exe khi phát hành (cùng license của Godot).

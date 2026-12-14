@@ -47,6 +47,7 @@ static func execute(action: Dictionary, player: Player, build_space: BuildSpace)
 	new_tower.set_position_wc3_2d(build_position)
 
 	Utils.add_object_to_world(new_tower)
+	RunState.on_tower_built(new_tower)
 
 	build_space.set_occupied_by_tower(new_tower, true)
 

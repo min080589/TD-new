@@ -15,9 +15,14 @@ ELEM = {
 }
 ITEM_A = ["Worn", "Gilded", "Cracked", "Humming", "Ancient", "Bright", "Bitter", "Silent", "Lucky", "Heavy", "Sly", "Rusted", "Sacred", "Wicked", "Swift", "Mended"]
 ITEM_N = ["Charm", "Amulet", "Ring", "Gauntlet", "Lens", "Flask", "Banner", "Totem", "Compass", "Idol", "Quiver", "Mantle", "Tome", "Spur", "Locket", "Seal", "Horn", "Bead", "Brooch", "Talisman"]
-BUILDERS = ["Ash Smith", "Sky Rider", "Relic Hunter", "Steel Matron", "Far Watcher", "Element Duke", "Wing Courier", "Night Blade",
-            "Kind Witch", "Clan Warden", "Lore Keeper", "Old Guard", "Plain Thinker", "Spell Mistress", "War Chief", "Brew Monk",
-            "Time Weaver", "Gold Tinker", "Pack Rat", "Lone Flame", "Iron Brute", "Nobody"]
+BUILDERS = {  # keyed by builder "short name"
+    "none": "Nobody", "blademaster": "Ash Smith", "queen": "Sky Rider", "adventurer": "Relic Hunter",
+    "iron_maiden": "Steel Matron", "farseer": "Far Watcher", "elementalist": "Element Duke", "veteran_pilot": "Wing Courier",
+    "royal_assassin": "Night Blade", "benevolent_witch": "Kind Witch", "spirit_warden": "Clan Warden", "master": "Lore Keeper",
+    "fender": "Old Guard", "realist": "Plain Thinker", "arch_sorceress": "Spell Mistress", "barbarian": "War Chief",
+    "panda": "Brew Monk", "naga": "Time Weaver", "goblin": "Gold Tinker", "backpacker": "Pack Rat",
+    "maverick": "Lone Flame", "antagonizer": "Iron Brute",
+}
 
 def load(p):
     with open(p, encoding="utf8", newline="") as f:
@@ -61,7 +66,8 @@ save("data/item_properties.csv", f, items)
 
 # Builders: new names; keep only the mechanical part of the description (from "Tier:").
 f, builders = load("data/builder_properties.csv")
-for r, n in zip(builders, BUILDERS):
+for r in builders:
+    n = BUILDERS[r["short name"]]
     r["name english"] = n
     set_text(r["display name"], n)
     d = tmap.get(r["description"], {}).get("en", "")

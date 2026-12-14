@@ -36,7 +36,7 @@ const inventory_slot_button_scene: PackedScene = preload("res://src/ui/buttons/i
 const mission_card: PackedScene = preload("res://src/ui/title_screen/missions_menu/mission_card.tscn")
 const mission_track_indicator_scene: PackedScene = preload("res://src/ui/hud/mission_track_indicator.tscn")
 const noto_sans_chinese_font: Font = preload("res://assets/fonts/NotoSansSC-Medium.ttf")
-const friz_font: Font = preload("res://assets/fonts/Friz Quadrata Std Medium.otf")
+const friz_font: Font = preload("res://assets/fonts/Alegreya.ttf")
 
 
 const element_icons: Dictionary = {

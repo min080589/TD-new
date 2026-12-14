@@ -57,14 +57,26 @@ var _creep_size: CreepSize.enm
 
 func _init(level: int, difficulty: int):
 	_level = level
-	_creep_size = Wave._generate_creep_size(_level)
+#	Roguelite run: later map rows use harder wave levels, the
+#	node's traits are forced and the boss node ends in a boss.
+	var eff_level: int = _level + RunState.get_level_offset()
+	_creep_size = Wave._generate_creep_size(eff_level)
+	if RunState.active:
+		var is_last_wave: bool = _level == Globals.get_wave_count()
+		if RunState.is_boss_row() && is_last_wave:
+			_creep_size = CreepSize.enm.BOSS
 	_race = Wave._generate_creep_race(_creep_size)
-	_armor_type = Wave._get_random_armor_type(_level, _creep_size)
-	_creep_combination = Wave._generate_creep_combination(_level, _creep_size)
+	_armor_type = Wave._get_random_armor_type(eff_level, _creep_size)
+	_creep_combination = Wave._generate_creep_combination(eff_level, _creep_size)
 	var wave_has_champions: bool = _creep_combination.has(CreepSize.enm.CHAMPION)
-	_specials = WaveSpecial.get_random(_level, _creep_size, wave_has_champions)
-	_base_hp = Wave._calculate_base_hp(_level, difficulty, _armor_type)
-	_base_armor = Wave._calculate_base_armor(_level, difficulty)
+	if RunState.active:
+		_specials = RunState.get_battle_specials()
+	else:
+		_specials = WaveSpecial.get_random(_level, _creep_size, wave_has_champions)
+	_base_hp = Wave._calculate_base_hp(eff_level, difficulty, _armor_type)
+	if RunState.active && _creep_size == CreepSize.enm.BOSS:
+		_base_hp *= RunState.get_boss_hp_multiplier()
+	_base_armor = Wave._calculate_base_armor(eff_level, difficulty)
 
 #	NOTE: double the amount of creeps when wave special is
 #	"Flock"

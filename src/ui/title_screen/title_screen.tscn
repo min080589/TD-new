@@ -90,6 +90,12 @@ metadata/_tab_index = 0
 layout_mode = 2
 theme_override_constants/separation = 5
 
+[node name="RunButton" type="Button" parent="UI/TabContainer/MainTab/VBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"ButtonLarge"
+text = "Roguelite Run"
+
 [node name="SingleplayerButton" type="Button" parent="UI/TabContainer/MainTab/VBoxContainer"]
 layout_mode = 2
 focus_mode = 0
@@ -259,6 +265,7 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="UI/TabContainer/MainTab/VBoxContainer/SingleplayerButton" to="." method="_on_singleplayer_button_pressed"]
+[connection signal="pressed" from="UI/TabContainer/MainTab/VBoxContainer/RunButton" to="." method="_on_run_button_pressed"]
 [connection signal="pressed" from="UI/TabContainer/MainTab/VBoxContainer/MultiplayerButton" to="SetupOnlineGame" method="_on_multiplayer_button_pressed"]
 [connection signal="pressed" from="UI/TabContainer/MainTab/VBoxContainer/ProfileButton" to="." method="_on_profile_button_pressed"]
 [connection signal="pressed" from="UI/TabContainer/MainTab/VBoxContainer/EncyclopediaButton" to="." method="_on_encyclopedia_button_pressed"]

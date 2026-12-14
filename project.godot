@@ -98,6 +98,7 @@ AuraProperties="*res://src/singletons/properties/aura_properties.gd"
 AbilityProperties="*res://src/singletons/properties/ability_properties.gd"
 WaveSpecialProperties="*res://src/singletons/properties/wave_special_properties.gd"
 UidMaxTracker="*res://src/singletons/uid_max_tracker.gd"
+RunState="*res://src/roguelite/run_state.gd"
 
 [debug]
 
@@ -119,7 +120,7 @@ window/stretch/aspect="expand"
 [gui]
 
 theme/custom="res://resources/theme/wc3_theme.tres"
-theme/custom_font="res://assets/fonts/Friz Quadrata Std Medium.otf"
+theme/custom_font="res://assets/fonts/Alegreya.ttf"
 common/drop_mouse_on_gui_input_disabled=true
 
 [input]

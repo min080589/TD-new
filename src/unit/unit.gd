@@ -1060,6 +1060,9 @@ func _killed_by_unit(caster: Unit):
 # Called when unit kills target unit
 func _accept_kill(target: Unit):
 	CombatLog.log_kill(self, target)
+
+	if self is Tower && target is Creep:
+		RunState.record_kill(self, target.get_special_list())
 	
 	var experience_gained: float = _get_experience_for_target(target)
 	_change_experience(experience_gained)

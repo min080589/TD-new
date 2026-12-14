@@ -154,7 +154,7 @@ func get_score(difficulty: Difficulty.enm, game_length: int, game_mode: GameMode
 		Constants.WAVE_COUNT_FULL: 1.0,
 		Constants.WAVE_COUNT_NEVERENDING: 0.9,
 	}
-	var length_multiplier: float = length_multiplier_map[game_length]
+	var length_multiplier: float = length_multiplier_map.get(game_length, 1.0)
 
 	const game_mode_multiplier_map: Dictionary = {
 		GameMode.enm.BUILD: 0.9,
@@ -366,6 +366,7 @@ func _deal_damage_to_portal():
 	var team: Team = player.get_team()
 
 	team.modify_lives(-damage_to_portal)
+	RunState.record_leak(get_special_list(), get_size() == CreepSize.enm.BOSS)
 	team.play_portal_damage_sfx()
 
 	var effect: int = Effect.create_simple_at_unit("res://src/effects/silence_area.tscn", self)

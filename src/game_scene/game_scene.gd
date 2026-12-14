@@ -25,6 +25,7 @@ class_name GameScene extends Node
 @export var _tutorial_controller: TutorialController
 @export var _builder_menu: BuilderMenu
 @export var _range_checker: TowerPreview
+var _run_ui: RunBattleUI = null
 
 var _ui_input_is_enabled: bool = false
 var _map: Map = null
@@ -170,6 +171,10 @@ func _ready():
 
 	if Config.run_test_item_drop_chances():
 		TestItemDropChances.run()
+
+	if RunState.active:
+		_run_ui = RunBattleUI.new(self)
+		add_child(_run_ui)
 
 
 func _unhandled_input(event: InputEvent):
@@ -798,6 +803,9 @@ func _on_player_selected_builder():
 	var game_mode_string: String = GameMode.convert_to_display_string(game_mode)
 	var local_player: Player = PlayerManager.get_local_player()
 
+	if _run_ui != null:
+		_run_ui.on_battle_start()
+
 	Messages.add_normal(local_player, tr("MESSAGE_WELCOME_1"))
 	Messages.add_normal(local_player, tr("MESSAGE_WELCOME_2").format({WAVE_COUNT = wave_count, DIFFICULTY = difficulty_string, GAME_MODE = game_mode_string}))
 
@@ -884,6 +892,37 @@ func _on_player_requested_quit_to_title():
 	_quit_to_title()
 
 func _quit_to_title():
+	RunState.end_run()
+	leave_to_scene("res://src/ui/title_screen/title_screen.tscn")
+
+
+# Dev smoke mode only: build every stash tower on free cells, then vote ready.
+func smoke_build_and_ready():
+	var player: Player = PlayerManager.get_local_player()
+	var cells: Array[Vector2i] = _map.get_buildable_cells(player)
+	var used: Dictionary = {}
+	for tower_id in player.get_tower_stash().get_towers().keys():
+		var can_any: int = 0
+		for cell in cells:
+			var pt: Vector2 = VectorUtils.top_down_to_canvas((Vector2(cell) * Constants.TILE_SIZE_PIXELS_HALF).rotated(deg_to_rad(45)))
+			if _build_space.can_build_at_pos(player, pt):
+				can_any += 1
+		print("[smoke] build tower=%d cells=%d buildable=%d resources=%s gold=%d" % [tower_id, cells.size(), can_any, BuildTower.enough_resources_for_tower(tower_id, player), player.get_gold()])
+		for cell in cells:
+			if used.has(cell):
+				continue
+			var pos_top_down: Vector2 = (Vector2(cell) * Constants.TILE_SIZE_PIXELS_HALF).rotated(deg_to_rad(45))
+			var pos: Vector2 = VectorUtils.top_down_to_canvas(pos_top_down)
+			if _build_space.can_build_at_pos(player, pos) && BuildTower.enough_resources_for_tower(tower_id, player):
+				used[cell] = true
+				_game_client.add_action(ActionBuildTower.make(tower_id, pos))
+				break
+	_game_client.add_action(ActionChat.make(ChatCommands.READY[0]))
+
+
+func leave_to_scene(scene_path: String):
+	if !is_inside_tree():
+		return
 	_save_player_exp_on_quit()
 	_cleanup_all_objects()
 	OnlineMatch.leave()
@@ -891,8 +930,8 @@ func _quit_to_title():
 #	NOTE: need to use load() here instead of preload()
 #	because preload() causes an error here since Godot
 #	4.1->4.3 migration, for unknown reason.
-	var title_screen_scene: PackedScene = load("res://src/ui/title_screen/title_screen.tscn")
-	get_tree().change_scene_to_packed(title_screen_scene)
+	var scene: PackedScene = load(scene_path)
+	get_tree().change_scene_to_packed(scene)
 
 func _on_tutorial_controller_tutorial_triggered(tutorial_id):
 #	NOTE: ignore tutorial triggers in build mode because
@@ -910,7 +949,8 @@ func _on_tutorial_controller_tutorial_triggered(tutorial_id):
 		return
 
 	var tutorial_is_enabled_in_settings: bool = Settings.get_bool_setting(Settings.SHOW_TUTORIAL_ON_START)
-	if !tutorial_is_enabled_in_settings:
+	# Tutorial is written for the classic mode, not for runs.
+	if !tutorial_is_enabled_in_settings || RunState.active:
 		return
 	
 	_show_tutorial(tutorial_id)
@@ -923,3 +963,7 @@ func _on_tutorial_menu_hidden():
 # NOTE: when first timeslot is received, that means that client has connected to host and it is safe to send actions now. Hide shadow above builder menu to allow player to select builder.
 func _on_game_client_received_first_timeslot():
 	_shadow_above_builder_menu.hide()
+
+#	Roguelite run: the hero decides the builder, skip the menu.
+	if RunState.active:
+		_game_client.add_action(ActionSelectBuilder.make(RunState.hero.builder))

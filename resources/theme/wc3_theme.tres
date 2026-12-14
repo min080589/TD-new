@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=97 format=3 uid="uid://bql5sxaowafw3"]
 
-[ext_resource type="FontFile" uid="uid://d1pnwehsosppo" path="res://assets/fonts/Friz Quadrata Std Medium.otf" id="1"]
+[ext_resource type="FontFile" uid="uid://cblioypodid40" path="res://assets/fonts/Alegreya.ttf" id="1"]
 [ext_resource type="StyleBox" uid="uid://vnjg5mo0nmg" path="res://resources/theme/common/rect_container_l.tres" id="1_7apqd"]
 [ext_resource type="StyleBox" uid="uid://11b5t8jsfbdk" path="res://resources/theme/tower_actions/button_disabled.tres" id="1_vdqn7"]
 [ext_resource type="StyleBox" uid="uid://ceml4iosll1ur" path="res://resources/theme/unit_button/button_hover.tres" id="1_xn0v5"]

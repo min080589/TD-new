@@ -32,6 +32,9 @@ enum Tab {
 #########################
 
 func _ready():
+	if RunState.smoke:
+		get_tree().change_scene_to_file.call_deferred("res://src/roguelite/run_map.tscn")
+
 	print(" \n")
 	print("The messages about Basis universal can be ignored: \"Basis universal cannot unpack level 1.\".")
 	print(" \n")
@@ -91,6 +94,10 @@ func start_game(player_mode: PlayerMode.enm, wave_count: int, game_mode: GameMod
 
 func _on_quit_button_pressed():
 	get_tree().quit()
+
+
+func _on_run_button_pressed():
+	get_tree().change_scene_to_file("res://src/roguelite/run_map.tscn")
 
 
 func _on_singleplayer_button_pressed():

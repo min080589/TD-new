@@ -161,6 +161,9 @@ func _get_chance_for_element(player: Player, element: Element.enm) -> float:
 	var level: int = player.get_element_level(element)
 	var chance: float = base + add * level
 
+	if !RunState.element_allowed(element):
+		chance = 0.0
+
 	return chance
 
 
@@ -258,7 +261,7 @@ func _generate_random_tower_for_element(player: Player, element: Element.enm, ch
 			var cost: int = TowerProperties.get_cost(tower)
 			var below_max_cost: bool = cost < max_cost
 
-			return below_max_cost)
+			return below_max_cost && RunState.tower_allowed(tower))
 
 		if !group.is_empty() || rarity == 0:
 			break

@@ -423,6 +423,17 @@ override.cfg
 *.exe
 /assets/secrets/secrets.csv
 /assets/secrets/badwords.csv
-/assets/LICENSE.md
 /build/
 *.pck
+
+# Assets are committed (see assets/CREDITS.md)
+!/assets/**/*.png
+!/assets/**/*.jpg
+!/assets/**/*.mp3
+!/assets/**/*.ogg
+!/assets/**/*.wav
+!/assets/**/*.ttf
+!/assets/**/*.otf
+!/assets/**/*.webp
+!/assets/**/*.gif
+!/assets/texts/*.translation

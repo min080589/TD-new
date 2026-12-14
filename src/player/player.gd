@@ -775,7 +775,9 @@ func _on_wave_spawner_wave_finished(level: int):
 	Messages.add_normal(self, tr("MESSAGE_INCOME").format({UPKEEP = upkeep, INTEREST = interest}))
 
 	var game_mode_is_random: bool = Globals.game_mode_is_random()
-	if game_mode_is_random:
+	if RunState.active:
+		RunState.draft_requested.emit()
+	elif game_mode_is_random:
 		var rolled_towers: Array[int] = TowerDistribution.roll_towers(self)
 		_tower_stash.add_towers(rolled_towers)
 		_add_message_about_rolled_towers(rolled_towers)

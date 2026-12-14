@@ -31,8 +31,8 @@ func _ready():
 	_string_to_id_map = _make_string_to_id_map()
 
 #	Check BACKPACKER_BUILDER_ID
-	var backpacker_name: String = get_name_english(BACKPACKER_BUILDER_ID)
-	if !backpacker_name.contains("Backpacker"):
+	var backpacker_name: String = get_short_name(BACKPACKER_BUILDER_ID)
+	if backpacker_name != "backpacker":
 		push_error("BACKPACKER_BUILDER_ID is incorrect.")
 
 #	Check script paths
