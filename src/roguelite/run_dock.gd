@@ -4,8 +4,8 @@ class_name RunDock extends PanelContainer
 # Drag a card onto the map/tower to use it; drag a placed tower onto the dock to put it back.
 
 var _gs: Node
-var _towers: HBoxContainer
-var _items: HBoxContainer
+var _towers: GridContainer
+var _items: GridContainer
 var _hero_label: Label
 var _rate_button: Button
 var _gold_label: Label
@@ -18,37 +18,29 @@ func _init(game_scene: Node):
 
 func _ready():
 	theme = load("res://resources/theme/wc3_theme.tres")
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0.08, 0.07, 0.06, 0.92)
-	bg.border_color = Color(0.75, 0.6, 0.35)
-	bg.set_border_width_all(2)
-	bg.set_corner_radius_all(8)
-	bg.set_content_margin_all(12)
-	add_theme_stylebox_override("panel", bg)
-	set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	custom_minimum_size = Vector2(1500, 150)
-	offset_left = -750
-	offset_right = 750
-	offset_top = -160
-	offset_bottom = -10
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	add_child(row)
-	_towers = _section(row, "Tháp", 680)
-	row.add_child(VSeparator.new())
-	_items = _section(row, "Vật phẩm", 480)
-	row.add_child(VSeparator.new())
-	var hero := VBoxContainer.new()
-	hero.custom_minimum_size = Vector2(260, 0)
-	row.add_child(hero)
+#	Same bevelled frame as the wave status panel; vertical bar on the left.
+	theme_type_variation = &"MainPanelContainer"
+	set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	offset_left = 20
+	offset_right = 400
+	offset_top = 520
+	offset_bottom = -20
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
+	add_child(col)
 	_hero_label = Label.new()
-	hero.add_child(_hero_label)
+	_hero_label.theme_type_variation = &"LabelSectionTitle"
+	col.add_child(_hero_label)
 	_gold_label = Label.new()
-	hero.add_child(_gold_label)
+	col.add_child(_gold_label)
 	_rate_button = Button.new()
 	_rate_button.tooltip_text = "Tăng cấp cả 2 hệ của tướng: mở nâng cấp tháp và tăng tỉ lệ ra tháp hiếm"
 	_rate_button.pressed.connect(_on_rate_pressed)
-	hero.add_child(_rate_button)
+	col.add_child(_rate_button)
+	col.add_child(HSeparator.new())
+	_towers = _section(col, "Tháp  (kéo ra bản đồ · kéo tháp về đây để cất)", 3)
+	col.add_child(HSeparator.new())
+	_items = _section(col, "Vật phẩm  (kéo lên tháp)", 1)
 
 	var player: Player = PlayerManager.get_local_player()
 	player.get_tower_stash().changed.connect(_rebuild_towers)
@@ -57,17 +49,18 @@ func _ready():
 	_rebuild_items()
 
 
-func _section(parent: Container, title: String, width: int) -> HBoxContainer:
-	var box := VBoxContainer.new()
-	parent.add_child(box)
+func _section(parent: Container, title: String, stretch: float) -> GridContainer:
 	var label := Label.new()
 	label.text = title
-	box.add_child(label)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD
+	parent.add_child(label)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(width, 100)
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var cards := HBoxContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_stretch_ratio = stretch
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	parent.add_child(scroll)
+	var cards := GridContainer.new()
+	cards.columns = 4
 	scroll.add_child(cards)
 	return cards
 

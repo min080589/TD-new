@@ -797,7 +797,7 @@ func _on_wave_spawner_wave_finished(level: int):
 #	research 2 elements to the max and these warnings would
 #	become annoying.
 	var current_tomes: int = get_tomes()
-	var too_many_tomes: bool = current_tomes >= Constants.TOMES_WARNING_THRESHOLD
+	var too_many_tomes: bool = current_tomes >= Constants.TOMES_WARNING_THRESHOLD && !RunState.active
 	var tome_warnings_are_stopped: bool = level >= Constants.WAVE_LEVEL_AFTER_WHICH_TOME_WARNINGS_STOP
 	if too_many_tomes && !tome_warnings_are_stopped:
 		Messages.add_normal(self, tr("MESSAGE_UNSPENT_TOMES").format({TOME_COUNT = current_tomes}))

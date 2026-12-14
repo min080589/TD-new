@@ -5,6 +5,7 @@ class_name RunBattleUI extends CanvasLayer
 
 var _game_scene: Node
 var _status: Label
+var _dock: RunDock
 var _panel: PanelContainer
 var _box: VBoxContainer
 var _draft_queue: int = 0
@@ -20,7 +21,10 @@ func _init(game_scene: Node):
 
 
 func _ready():
-	add_child(RunDock.new(_game_scene))
+	_dock = RunDock.new(_game_scene)
+	add_child(_dock)
+#	Messages start right of the dock.
+	_game_scene._hud.get_node("MarginContainer").offset_left += 400
 	_status = Label.new()
 	_status.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_status.offset_top = 66
@@ -33,6 +37,9 @@ func _ready():
 
 	_panel = PanelContainer.new()
 	_panel.theme = load("res://resources/theme/wc3_theme.tres")
+	_panel.theme_type_variation = &"MainPanelContainer"
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_panel.custom_minimum_size = Vector2(620, 0)
 	_panel.hide()
@@ -64,6 +71,11 @@ func _process(delta: float):
 			_smoke_t = 0.0
 			var p: Player = PlayerManager.get_local_player()
 			print("[smoke] tick lives=%s level=%s builder=%s stash=%s panel=%s" % [p.get_team().get_lives_string(), p.get_team().get_level(), p.get_builder() != null, p.get_tower_stash().get_towers().size() if p.get_tower_stash().has_method("get_towers") else "?", _panel.visible])
+	for n in ["ButtonTooltipTop", "ButtonTooltipBottom"]:
+		var tip: Control = _game_scene._hud.find_child(n, true, false)
+		if tip != null:
+			tip.top_level = true
+			tip.global_position = Vector2(_dock.get_global_rect().end.x + 12, clampf(_dock.get_global_mouse_position().y - 60, 20, get_viewport().get_visible_rect().size.y - tip.size.y - 20))
 	for n in _HIDDEN_HUD:
 		var c: Node = _game_scene._hud.find_child(n, true, false)
 		if c != null && c.visible:
@@ -100,6 +112,10 @@ func _on_draft_requested():
 func _show_draft():
 	_clear()
 	_add_title("Chọn 1 tháp")
+	var hint := Label.new()
+	hint.text = "Chọn 1 trong 3 tháp sau để đưa vào kho"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_box.add_child(hint)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	_box.add_child(row)
@@ -250,7 +266,8 @@ func _add_title(text: String):
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.add_theme_font_size_override("font_size", 22)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.theme_type_variation = &"LabelTitle"
 	_box.add_child(l)
 
 
